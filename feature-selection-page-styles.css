@@ -1,0 +1,64 @@
+body{
+  height: 100vh;
+  background-color: #f8f9fa;
+  text-align: center;
+  margin: 0;
+  padding: 2rem;
+}
+
+.feature-card-container{
+  max-width: 300px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  margin: auto;
+}
+
+.feature-card-checkbox{
+  max-width: 200px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  margin: 10%;
+}
+
+.feature-card{
+  display: block;
+  min-height: 100px;
+  padding: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover{
+  box-shadow: 0 3px 10px #f1be32;
+}
+
+.feature-card:activate{
+  border-color: #e6b400;
+}
+
+input[type="checkbox"]{
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    appearance: none;
+    border: 2px solid gray;
+    border-radius: 4px;
+    background-color: white;
+    margin-right: 10px;
+  }
+
+  input[type="checkbox"]:checked{
+    background-color: #e6b400;
+    border-color: #e6b400;
+  }
+
+  input[type="checkbox"]:checked::after{
+    content: "✓";
+    display: block;
+    text-align: center;
+    color: white;
+  }
