@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Technical Documentation Page</title>
+    <link rel="stylesheet" href="technical-documentation-page-styles.css">
+  </head>
+
+  <body>
+    <nav id="navbar">
+      <header>Advanced C++ Documentation</header>
+      <a class="nav-link" href="#Introduction_to_C++">Introduction to C++</a>
+      <a class="nav-link" href="#What_you_should_already_know"">What you should already know</a>
+      <a class="nav-link" href="#Core_C++_review">Core C++ review</a>
+      <a class="nav-link" href="#General_Initialization_Using_{}_Lists">General Initialization Using {} Lists</a>
+      <a class="nav-link" href="#Class_Data_Members">Class Data Members</a>
+      <a class="nav-link" href="#Class_Member_Functions">Class Member Functions</a>
+    </nav>
+    <main id="main-doc">
+      <section class="main-section" id="Introduction_to_C++">
+        <header>Introduction to C++</header>
+        <p>C++ is a cross-platform, free-format language utilised to create simple programs or high-performance applications. It was developed by Bjarne Stroustrup, extending from the C programming language. It provides wide range of control over system memory and resources to programmers allowing more dynamic forms of control and faster processing speed.</p>
+        <p>Since it is a free-format language, extra blanks, tabs, lines are ignored, hence code may be indented consistently in any way to enhance readability. More than one statement in one line or statement spread over several lines are also accepted. Some important components that facilitate c++ codes are:</p>
+        <ul>
+          <li>Compiler: Translates source programs into machine codes that run directly on the target computer. It takes the entire file, compiles it once to produce an executable file and continually runs it.</li>
+          <li>C++ data type: Integers, characters, strings. Each data type comes with a set of operations for manipulating its values. Operations on basic data types are built into the programming language</li>
+          <li>C++, a char datum is represented by 1 byte, encoded by one of the possible 8-bit patterns. The most common encoding scheme is called ASCII  </li>
+        </ul>
+      </section>
+      <section class="main-section" id="What_you_should_already_know">
+        <header>What you should already know</header>
+        <p>This guide assumes you have the following basic background:</p>
+        <ul>
+          <li>C++ basics: basic syntax, data types, operators</li>
+          <li>Control flow</li>
+          <li>Functions</li>
+          <li>Array and structure</li>
+          <li>Recursion</li>
+          <li>Scope</li>
+          <li>Struct</li>
+          <li>Pointers</li>
+          <li>Dynamic Data</li>
+          <li>Class</li>
+          <li>Stack and Queue</li>
+          <li>File input / output</li>
+        </ul>
+      </section>
+      <section class="main-section" id="Core_C++_review">
+        <header>Core C++ review</header>
+        <p>Reference can be thought as a special kind of pointer, but there
+are 3 big differences: A pointer can point to nothing (nullptr), but a reference is
+always bound to an object. A pointer can point to different objects at different times
+(through assignments). A reference is always bound to the same object. Assignments to a reference does not change the object it refers to but only the value of the referenced object.</p>
+        <p>In C++ , structures are special classes and they may have member
+functions. A class definition introduces a new abstract data type. C++ relies on name equivalence (and not structure equivalence) for class types. Data members can be any basic type, or any user-defined types if they are already declared. A forward declaration of a class X can be used in the definition of another class Y to define a pointer to X:</p>
+        <p>You are advised to initialize non-static data member values by: class constructors, class member initializer list in a constructor, class member functions. Non-static data members that are not initialized by these 3 ways will have the values of their default member initializers if they exist, otherwise their values are undefined</p>
+      </section>
+      <section class="main-section" id="General_Initialization_Using_{}_Lists">
+        <header>General Initialization Using {} Lists</header>
+        <p>In the past, you always initialize variables using the
+assignment operator =. C++11 allows the more uniform and general curly-brace-delimited initializer list: </p>
+        <code>int x = 5; float y = 9.8; int& xref = x; int a[] = {1, 2, 3};</code>
+        <code>int x = {5}; float y {9.8}; int& xref {x}; int a[] {1, 2, 3};</code>
+        <p>Above definitions are exactly the same!</p>
+      </section>
+      <section class="main-section" id="Class_Data_Members">
+        <header>Class Data Members</header>
+        <p>Linked List (class name used inside its own definition for a
+pointer to an object of the class):</p>
+        <code>class Cell
+              {
+              int info;
+              Cell* next;
+              };
+        </code>
+        <p>Forward declaration of a class X can be used in the definition of another class Y to define a pointer to X: </p>
+        <code>
+          class Cell; // Forward declaration of Cell
+
+          class List
+          {
+          int size;
+          Cell* data; // Points to a (forward-declared) Cell object
+          Cell x; // Error: Cell not defined yet!
+          };
+
+          class Cell // Definition of Cell
+          {
+          int info;
+          Cell* next;
+          };
+        </code>
+      </section>
+      <section class="main-section" id="Class_Member_Functions">
+        <header>Class Member Functions</header>
+        <p>As inline functions within the class body. The keyword inline is
+optional in this case.</p>
+        <code>
+          class Person
+          { ...
+            Person* child() const { return _child; }
+            void have_child(Person* baby) { _child = baby; }
+          };
+          // Or,
+          class Person
+          { ...
+            inline Person* child() const { return _child; }
+            inline void have_child(Person* baby) { _child = baby; }
+          };
+        </code>
+        <p> as inline functions, but outside the class body, in the same
+header file. In this case, the keyword inline is mandatory. It
+also requires the additional prefix consisting of the class name
+and the class scope operator :: ⇒ to enhance readability especially when the class body consists of a few lines of code.</p>
+        <code>
+          /* File: person.h */
+          class Person
+          { ...
+            inline Person* child() const;
+            inline void have_child(Person* baby);
+          };
+
+          inline Person* Person::child() const { return _child; }
+          inline void Person::have_child(Person* baby) { _child = baby; }
+        </code>
+        <p>as non-inline functions, outside the class body, in a separate
+implementation .cpp file. Then add the prefix consisting of
+the class name and the class scope operator ::</p>
+        <code>
+          /* File: person.h */
+          class Person
+          { ...
+            Person* child() const;
+            void have_child(Person* baby);
+          };
+          
+          /* File: person.cpp */
+          Person* Person::child() const { return _child; }
+          void Person::have_child(Person* baby) { _child = baby; }
+        </code>
+      </section>
+    </main>
+  </body>
+</html>

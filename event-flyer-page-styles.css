@@ -1,0 +1,17 @@
+body{
+  padding-top: 50px;
+  padding-bottom:50px;
+  margin: 0 auto;
+  width: 50vw;
+  min-height: calc(100vh - 100px);
+  background-color: #deeff5;
+  font-family: "Arial", sans-serif;
+}
+
+hr{
+  width: 100%;
+}
+
+section{
+  width: 100%;
+}

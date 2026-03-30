@@ -1,0 +1,64 @@
+body{
+background-color: #CBC3E3;
+font-family: sans-serif;
+margin: 0;
+padding: 20px 12px;
+}
+
+h1{
+  text-align: center;
+}
+
+.todo-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.sub-item{
+  list-style-type: square;
+}
+
+#cb1, #cb2, #cb3, #cb4{
+  width: 20px;
+  height: 20px;
+}
+
+a {
+text-decoration: none;
+}
+
+a:link{
+  color: #0041c2;
+}
+
+a:visited{
+  color: red;
+}
+
+a:hover{
+  color:brown;
+}
+
+a:focus{
+  outline: 2px solid orange;
+}
+
+a:active{
+  color:green;
+}
+
+.sub-item-link{
+  margin: 20px
+}
+
+.container{
+background-color: #adebb3;
+border-radius: 12px;
+padding: 20px 30px;
+width: 80%;
+height: 100%;
+  margin: 20px auto;
+  max-width: 720px;
+}
+

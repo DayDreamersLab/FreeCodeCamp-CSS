@@ -1,0 +1,94 @@
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  background-color: #f7f7f7;
+  font-family: "Arial", sans-serif;
+}
+
+#navbar{
+  position: sticky;
+  overflow: hidden;
+  top: 0;
+  width: 100%;
+  height: auto;
+  border-bottom: 2px solid rgba(0, 20, 20, 0.3);
+  background-color: #f3f3f3;
+}
+
+@media(min-width: 768px){
+  #navbar{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background-color: #f3f3f3;
+  padding: 1rem;
+  border-right: 2px solid rgba(0, 20, 20, 0.3);
+  }
+  #main-doc{
+    margin-left: 270px;
+    padding: 1rem 1.8rem;
+  }
+}
+
+#navbar > header{
+  font-size: 1.7rem;
+  margin: 0 0 0.5rem 0;
+  background-color: #f3f3f3;
+  border-bottom: 2px solid rgba(0, 20, 20, 0.3);
+  display: block;
+}
+
+#navbar > a > header{
+  display: block;
+  font-size: 1.2rem;
+  background-color: #f3f3f3;
+}
+
+.nav-link{
+  display: block;
+  padding: 0.5rem 0;
+  background-color: #f3f3f3;
+  text-decoration: none;
+  color: #333333;
+}
+
+.nav-link:hover{
+  color: #2086ae;
+  text-decoration: underline;  
+}
+
+.nav-link:active{
+  color: #333333;
+}
+
+.main-section{
+  margin-bottom: 2.5rem;
+}
+
+.main-section > header{
+  font-size: 1.7rem;
+  margin-bottom: 1.4rem;
+}
+
+.main-section > p{
+  margin-bottom: 1.1rem;
+  padding-left: 1.1rem;
+}
+
+.main-section > code{
+  display: block;
+  background: #333;
+  color: #f3f3f3;
+  margin: 0.7rem 0;
+  font-family: "Roman", sans-serif;
+  padding: 0.7rem;
+}
+
+.main-section ul{
+  margin-bottom: 1.1rem;
+  padding-left: 4rem;
+}
+
